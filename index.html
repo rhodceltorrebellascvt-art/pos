@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Street Food POS</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f0f4f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #ffffff;
+      width: 380px;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 15px;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    p {
+      font-weight: bold;
+      color: #4e4e4e;
+      text-align: left;
+      margin-bottom: 5px;
+    }
+
+    ul {
+      text-align: left;
+      margin: 0 0 15px 0;
+      padding-left: 20px;
+      color: #333;
+    }
+
+    h3 {
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    select, input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      display: block;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+      background-color: #43a047;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #388e3c;
+    }
+
+    .order-list {
+      margin-top: 15px;
+      background-color: #f9f9f9;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: left;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .total {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 16px;
+      color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Street Food POS</h2>
+    <p>Prices:</p>
+    <ul>
+      <li>Burger - ₱60</li>
+      <li>Fries - ₱50</li>
+      <li>Fishbol - ₱20</li>
+      <li>Kikiam - ₱25</li>
+    </ul>
+
+    <h3>Add Item</h3>
+    <select id="food">
+      <option value="burger">Burger</option>
+      <option value="fries">Fries</option>
+      <option value="fishbol">Fishbol</option>
+      <option value="kikiam">Kikiam</option>
+    </select>
+
+    <input type="number" id="qty" placeholder="Quantity" value="1">
+
+    <select id="extra">
+      <option value="none">No Extra</option>
+      <option value="fries">Fries</option>
+      <option value="fishbol">Fishbol</option>
+    </select>
+
+    <input type="number" id="extraQty" placeholder="Extra Quantity" value="1">
+
+    <button onclick="addItem()">Add Item</button>
+
+    <div class="order-list" id="orderList"></div>
+    <div class="total">Total: ₱<span id="total">0</span></div>
+  </div>
+
+  <script>
+    var prices = {
+      burger: 60,
+      fries: 50,
+      fishbol: 20,
+      kikiam: 25
+    };
+
+    var total = 0;
+
+    function addItem() {
+      var food = document.getElementById('food').value;
+      var qty = parseInt(document.getElementById('qty').value);
+      var extra = document.getElementById('extra').value;
+      var extraQty = parseInt(document.getElementById('extraQty').value);
+
+      var itemTotal = prices[food] * qty;
+      if (extra !== 'none') {
+        itemTotal += prices[extra] * extraQty;
+      }
+
+      total += itemTotal;
+
+      var orderList = document.getElementById('orderList');
+      var item = document.createElement('div');
+      item.innerHTML = food + ' x ' + qty +
+        (extra !== 'none' ? ' + ' + extra + ' x ' + extraQty : '') +
+        ' = ₱' + itemTotal;
+      orderList.appendChild(item);
+
+      document.getElementById('total').innerHTML = total;
+    }
+  </script>
+</body>
+</html>
